@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About The ClaimBridge | Dental RCM Solutions</title>
+
+  <meta name="description" content="Learn about The ClaimBridge, a dental revenue cycle management partner providing insurance verification, claims support, AR follow-up and denial management for dental practices.">
+
+  <link rel="icon" href="TCB_FAVICON.png">
+  <link rel="canonical" href="https://www.theclaimbridge.us/about.html">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #292333;
+      line-height: 1.7;
+      background: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #eee8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo img {
+      width: 190px;
+      max-height: 65px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #d41480;
+    }
+
+    .contact-btn, .primary-btn {
+      display: inline-block;
+      background: #d41480;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #fff3fa, #f9e7f2);
+      padding: 95px 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #d41480;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 55px);
+      line-height: 1.2;
+      margin: 15px auto;
+      max-width: 850px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 15px auto 28px;
+      color: #655b69;
+      font-size: 18px;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      font-size: 34px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .pink {
+      color: #d41480;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-grid p {
+      color: #625a68;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      background: #fff3fa;
+      border: 1px solid #f5d6e8;
+      border-radius: 15px;
+      padding: 35px;
+    }
+
+    .highlight h3 {
+      color: #d41480;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .values {
+      background: #faf8fb;
+    }
+
+    .center {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 13px;
+      border: 1px solid #eee6ee;
+    }
+
+    .card h3 {
+      color: #d41480;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #655b69;
+      font-size: 15px;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .service {
+      padding: 17px 20px;
+      border: 1px solid #eee6ee;
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .service strong {
+      color: #3c3041;
+    }
+
+    .cta {
+      background: linear-gradient(120deg, #d41480, #8d236d);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .cta h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      margin-bottom: 25px;
+    }
+
+    .cta .primary-btn {
+      background: white;
+      color: #bd116f;
+    }
+
+    footer {
+      background: #211a29;
+      color: #eee;
+      padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 30px;
+    }
+
+    footer h3 {
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    footer p, footer a {
+      color: #c8bfce;
+      font-size: 14px;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .copyright {
+      border-top: 1px solid #403746;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #b9aebd;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .intro-grid, .cards, .footer-grid,
+      .services-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="TCB%20FOOTER%20LOGO.png" alt="The ClaimBridge logo">
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="contact-btn">Get in Touch</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">About The ClaimBridge</span>
+      <h1>Bridging the Gap Between Dental Care and Revenue</h1>
+      <p>
+        We support dental practices with reliable revenue cycle
+        management services, helping simplify administrative
+        workflows and keep claims moving.
+      </p>
+      <a href="contact.html" class="primary-btn">Let's Connect</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container intro-grid">
+      <div>
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="section-heading">
+          Your Partner in <span class="pink">Dental RCM</span>
+        </h2>
+
+        <p>
+          The ClaimBridge is a dental revenue cycle management
+          support company focused on helping dental practices
+          manage important administrative and billing processes.
+        </p>
+
+        <p>
+          From insurance eligibility verification and claims
+          follow-up to denial management and payment posting,
+          we provide operational support designed around the
+          needs of dental practices.
+        </p>
+
+        <p>
+          Our goal is to help dental teams spend less time dealing
+          with administrative complexity and more time focusing
+          on their patients.
+        </p>
+      </div>
+
+      <div class="highlight">
+        <h3>What We Believe</h3>
+        <p>
+          Clear communication, consistent follow-up and
+          attention to detail are essential to effective
+          revenue cycle management.
+        </p>
+        <p>
+          We aim to build dependable working relationships
+          with the practices we support.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Our Approach</span>
+        <h2 class="section-heading">
+          What Guides <span class="pink">Our Work</span>
+        </h2>
+        <p>
+          We focus on practical support, dependable processes
+          and long-term professional relationships.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Accuracy</h3>
+          <p>
+            We emphasize attention to detail when handling
+            insurance information, claims and billing workflows.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Consistency</h3>
+          <p>
+            Structured processes and timely follow-up help
+            keep revenue cycle activities moving.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Partnership</h3>
+          <p>
+            We value clear communication and collaborative
+            relationships with dental practices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="section-heading">
+          Dental RCM <span class="pink">Support Services</span>
+        </h2>
+        <p>
+          Our services support key stages of the dental
+          revenue cycle.
+        </p>
+      </div>
+
+      <div class="services-list">
+        <div class="service">
+          <strong>Insurance Eligibility Verification</strong>
+        </div>
+        <div class="service">
+          <strong>Accounts Receivable Follow-up</strong>
+        </div>
+        <div class="service">
+          <strong>Claims Denial Management</strong>
+        </div>
+        <div class="service">
+          <strong>Claims Submission and Resubmission</strong>
+        </div>
+        <div class="service">
+          <strong>Dental Appeals Management</strong>
+        </div>
+        <div class="service">
+          <strong>Insurance Payment Posting</strong>
+        </div>
+        <div class="service">
+          <strong>Recare and Patient Reactivation Support</strong>
+        </div>
+        <div class="service">
+          <strong>Appointment Scheduling Support</strong>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:30px;">
+        <a href="services.html" class="primary-btn">
+          Explore Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Let's Build a Better RCM Workflow</h2>
+      <p>
+        Looking for dependable dental billing and revenue
+        cycle management support?
+      </p>
+      <a href="contact.html" class="primary-btn">
+        Contact Our Team
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <h3>The ClaimBridge</h3>
+        <p>
+          Dental revenue cycle management support for
+          dental practices, with a focus on insurance
+          verification, claims and accounts receivable.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="team.html">Our Team</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-links">
+          <a href="mailto:hello@theclaimbridge.us">
+            hello@theclaimbridge.us
+          </a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 The ClaimBridge. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
