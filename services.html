@@ -1,0 +1,1232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dental RCM Services | The ClaimBridge</title>
+  <meta name="description" content="Explore The ClaimBridge dental RCM services, including insurance verification, claims management, denial management, payment posting, credentialing and patient reactivation.">
+
+  <link rel="canonical" href="https://www.theclaimbridge.us/services.html">
+  <link rel="icon" type="image/png" href="TCB_FAVICON.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --magenta: #E20074;
+      --magenta-light: #E82A88;
+      --purple: #870058;
+      --deep: #4A0030;
+      --light: #F5E6EF;
+      --ink: #241522;
+      --muted: #746875;
+      --surface: #FCF8FB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      background: white;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Sora', sans-serif;
+      line-height: 1.3;
+      letter-spacing: -0.6px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid #f0e7ed;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand img {
+      width: 175px;
+      max-height: 58px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #453541;
+    }
+
+    .nav-links a:hover {
+      color: var(--magenta);
+    }
+
+    .nav-cta {
+      background: var(--magenta);
+      color: white !important;
+      padding: 12px 22px;
+      border-radius: 7px;
+    }
+
+    .nav-cta:hover {
+      background: var(--purple);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 105px 0 100px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(226,0,116,.35), transparent 30%),
+        linear-gradient(120deg, #4A0030, #870058);
+    }
+
+    .eyebrow {
+      color: #FF9BCB;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      font-size: clamp(38px, 5.2vw, 64px);
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: #FF91C5;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: rgba(255,255,255,.83);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      background: var(--magenta);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .hero-button:hover {
+      background: var(--magenta-light);
+      transform: translateY(-2px);
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      padding: 85px 0 65px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--magenta);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      color: var(--deep);
+      font-size: clamp(29px, 3.5vw, 43px);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      max-width: 740px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* SERVICE NAVIGATION */
+
+    .service-nav {
+      background: var(--surface);
+      border-top: 1px solid #f0e6ed;
+      border-bottom: 1px solid #f0e6ed;
+      padding: 24px 0;
+    }
+
+    .service-nav-inner {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .service-nav a {
+      background: white;
+      border: 1px solid #eadde5;
+      border-radius: 30px;
+      padding: 9px 16px;
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .service-nav a:hover {
+      color: white;
+      background: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    /* SERVICE SECTIONS */
+
+    .service-detail {
+      padding: 85px 0;
+      border-bottom: 1px solid #f0e8ed;
+      scroll-margin-top: 90px;
+    }
+
+    .service-detail:nth-child(even) {
+      background: #FCF9FB;
+    }
+
+    .service-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .service-number {
+      color: var(--magenta);
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      background: var(--light);
+      color: var(--purple);
+      border-radius: 14px;
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    .service-title {
+      color: var(--deep);
+      font-size: clamp(25px, 3vw, 34px);
+      margin-bottom: 18px;
+    }
+
+    .service-tagline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--purple);
+      margin-bottom: 16px;
+    }
+
+    .service-intro {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-content h3 {
+      color: var(--deep);
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .task-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px 25px;
+    }
+
+    .task-list li {
+      position: relative;
+      padding-left: 25px;
+      color: #625963;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .task-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--magenta);
+      font-weight: 700;
+    }
+
+    .benefit {
+      margin-top: 30px;
+      background: #F8EDF3;
+      border-left: 3px solid var(--magenta);
+      border-radius: 0 9px 9px 0;
+      padding: 20px 23px;
+    }
+
+    .benefit strong {
+      display: block;
+      color: var(--deep);
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .benefit p {
+      color: #625963;
+      font-size: 13px;
+    }
+
+    /* PROCESS */
+
+    .process {
+      padding: 95px 0;
+      background: white;
+    }
+
+    .process-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 30px;
+      border: 1px solid #eee5eb;
+      border-radius: 13px;
+      background: var(--surface);
+    }
+
+    .process-number {
+      color: var(--magenta);
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .process-card h3 {
+      font-size: 19px;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 90px 0;
+      text-align: center;
+      color: white;
+      background: linear-gradient(120deg, #4A0030, #870058);
+    }
+
+    .cta .eyebrow {
+      color: #FF9BCB;
+    }
+
+    .cta h2 {
+      font-size: clamp(29px, 4vw, 43px);
+      max-width: 760px;
+      margin: 0 auto 20px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,.8);
+      max-width: 620px;
+      margin: 0 auto 30px;
+      font-size: 15px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--magenta);
+      color: white;
+      padding: 14px 27px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cta-button:hover {
+      background: var(--magenta-light);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: #310020;
+      color: white;
+      padding: 55px 0 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 38px;
+    }
+
+    .footer-logo {
+      width: 190px;
+      max-height: 75px;
+      object-fit: contain;
+      object-position: left center;
+      margin-bottom: 18px;
+    }
+
+    .footer-about {
+      max-width: 370px;
+      font-size: 13px;
+      color: rgba(255,255,255,.68);
+    }
+
+    .footer h3 {
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+    }
+
+    .footer-links a:hover {
+      color: #FF91C5;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+      .service-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .nav-inner {
+        min-height: 72px;
+      }
+
+      .brand img {
+        width: 145px;
+      }
+
+      .nav-links {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 10px 14px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .service-detail {
+        padding: 65px 0;
+      }
+
+      .task-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .intro, .process {
+        padding: 65px 0;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+
+    <a class="brand" href="index.html">
+      <img src="PLS.png" alt="The ClaimBridge logo">
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a class="nav-cta" href="mailto:hello@theclaimbridge.us">Let's Connect</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="eyebrow">Our Services</div>
+
+      <h1>
+        Complete Dental RCM Support.
+        <span>Built Around Your Practice.</span>
+      </h1>
+
+      <p>
+        From insurance verification and claims management to patient
+        reactivation, we support dental practices across essential
+        revenue cycle workflows with accuracy, consistency and accountability.
+      </p>
+
+      <a href="#service-list" class="hero-button">
+        Explore Our Services
+      </a>
+
+    </div>
+  </section>
+
+  <!-- INTRO -->
+
+  <section class="intro" id="service-list">
+    <div class="container">
+
+      <div class="section-label">What We Do</div>
+
+      <h2 class="section-heading">
+        Dedicated support for every stage of your dental revenue cycle.
+      </h2>
+
+      <p class="section-description">
+        We work alongside dental practices to support insurance,
+        billing and patient communication workflows. Explore our
+        service areas and see how our team can assist your practice.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- QUICK NAVIGATION -->
+
+  <nav class="service-nav" aria-label="Service navigation">
+    <div class="container service-nav-inner">
+      <a href="#eligibility">Eligibility</a>
+      <a href="#claims">Claims</a>
+      <a href="#denials">Denials & Appeals</a>
+      <a href="#posting">Payment Posting</a>
+      <a href="#authorization">Authorization</a>
+      <a href="#credentialing">Credentialing</a>
+      <a href="#calling">Patient Calling</a>
+      <a href="#fees">Fee Schedules</a>
+      <a href="#recare">Recare & Reactivation</a>
+    </div>
+  </nav>
+
+  <!-- 01 ELIGIBILITY -->
+
+  <section class="service-detail" id="eligibility">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">01 / INSURANCE VERIFICATION</div>
+        <div class="service-icon">✓</div>
+
+        <h2 class="service-title">
+          Eligibility & Benefits Verification
+        </h2>
+
+        <p class="service-tagline">
+          Know the patient's insurance coverage before the appointment.
+        </p>
+
+        <p class="service-intro">
+          We help dental practices verify insurance coverage and
+          review patient benefits before scheduled visits. Our team
+          checks important policy details and records the information
+          needed by your front office and billing team.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Verify active dental insurance coverage.</li>
+          <li>Review annual maximums and remaining benefits.</li>
+          <li>Check deductibles and coverage percentages.</li>
+          <li>Verify preventive, basic and major procedure coverage.</li>
+          <li>Review cleaning, examination and X-ray frequencies.</li>
+          <li>Identify waiting periods and policy limitations.</li>
+          <li>Review Missing Tooth Clauses (MTC).</li>
+          <li>Identify missing or incomplete insurance information.</li>
+          <li>Document verified benefits in the designated practice system.</li>
+          <li>Flag unclear coverage details for further review.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            Better-prepared appointments, more informed patient
+            conversations and fewer avoidable insurance-related surprises.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 CLAIMS -->
+
+  <section class="service-detail" id="claims">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">02 / CLAIMS MANAGEMENT</div>
+        <div class="service-icon">➤</div>
+
+        <h2 class="service-title">
+          Claim Submission & Tracking
+        </h2>
+
+        <p class="service-tagline">
+          Keep claims moving through the insurance process.
+        </p>
+
+        <p class="service-intro">
+          Accurate claim submission and consistent follow-up are
+          essential to managing dental practice revenue. We support
+          your team by organizing claim workflows, checking available
+          information and following up on outstanding submissions.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Review claim information for completeness.</li>
+          <li>Check patient, provider and insurance details.</li>
+          <li>Review procedure codes and available supporting information.</li>
+          <li>Identify missing documentation or claim information.</li>
+          <li>Submit claims through agreed practice workflows.</li>
+          <li>Monitor claim status and processing updates.</li>
+          <li>Follow up with insurance companies on pending claims.</li>
+          <li>Coordinate corrected claim submissions.</li>
+          <li>Manage resubmission workflows when necessary.</li>
+          <li>Maintain records of claim follow-up activity.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            More organized claim workflows, better visibility into
+            outstanding claims and consistent follow-up on pending revenue.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 DENIALS -->
+
+  <section class="service-detail" id="denials">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">03 / DENIAL RESOLUTION</div>
+        <div class="service-icon">▣</div>
+
+        <h2 class="service-title">
+          Denial Management & Appeals
+        </h2>
+
+        <p class="service-tagline">
+          Turn claim denials into actionable follow-up opportunities.
+        </p>
+
+        <p class="service-intro">
+          Denied claims can delay reimbursement and create additional
+          administrative work. We help practices review denial reasons,
+          identify required corrections and coordinate appropriate
+          follow-up with insurance carriers.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Review denied claims and payer explanations.</li>
+          <li>Categorize denials based on identified reasons.</li>
+          <li>Check eligibility and benefit-related issues.</li>
+          <li>Review procedure and claim information.</li>
+          <li>Contact payers to clarify denial explanations.</li>
+          <li>Identify missing documentation or corrections.</li>
+          <li>Coordinate appeal information and supporting records.</li>
+          <li>Prepare appeal workflows according to practice authorization.</li>
+          <li>Coordinate corrected claim submissions where appropriate.</li>
+          <li>Track appeal status and unresolved cases.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            A structured approach to denial resolution, better visibility
+            into recurring issues and consistent follow-up on reimbursement
+            opportunities.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 PAYMENT POSTING -->
+
+  <section class="service-detail" id="posting">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">04 / PAYMENT POSTING</div>
+        <div class="service-icon">▤</div>
+
+        <h2 class="service-title">
+          Payment Posting (ERA/EOB)
+        </h2>
+
+        <p class="service-tagline">
+          Maintain accurate records of insurance payments and adjustments.
+        </p>
+
+        <p class="service-intro">
+          Payment posting helps practices understand how insurance
+          companies processed claims. We support the accurate recording
+          of payments, adjustments and unresolved payment items in
+          your designated practice management system.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Review Electronic Remittance Advice (ERA).</li>
+          <li>Review Explanation of Benefits (EOB).</li>
+          <li>Identify payments received from insurance carriers.</li>
+          <li>Post payments to the appropriate patient accounts.</li>
+          <li>Record adjustments according to practice guidelines.</li>
+          <li>Identify partial payments and remaining balances.</li>
+          <li>Flag discrepancies between expected and received payments.</li>
+          <li>Support payment reconciliation workflows.</li>
+          <li>Identify unapplied or unresolved payment items.</li>
+          <li>Escalate discrepancies for practice review.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            More organized payment records, improved account visibility
+            and better support for revenue cycle reconciliation.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 05 AUTHORIZATION -->
+
+  <section class="service-detail" id="authorization">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">05 / PRIOR AUTHORIZATION</div>
+        <div class="service-icon">⌕</div>
+
+        <h2 class="service-title">
+          Prior Authorization Assistance
+        </h2>
+
+        <p class="service-tagline">
+          Keep treatment authorization workflows organized.
+        </p>
+
+        <p class="service-intro">
+          Certain dental procedures may require prior authorization
+          or pre-treatment estimates. We assist practices with
+          coordinating documentation, submitting requests and
+          following up with insurance carriers.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Identify procedures that may require authorization.</li>
+          <li>Review patient and insurance information.</li>
+          <li>Coordinate required documentation with the practice.</li>
+          <li>Submit requests through approved payer channels.</li>
+          <li>Track authorization status and pending requests.</li>
+          <li>Follow up with insurance companies.</li>
+          <li>Identify additional information requested by payers.</li>
+          <li>Communicate authorization updates to the practice.</li>
+          <li>Maintain organized authorization records.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            Better tracking of authorization requests, fewer overlooked
+            follow-ups and improved coordination before treatment.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 CREDENTIALING -->
+
+  <section class="service-detail" id="credentialing">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">06 / PROVIDER ENROLLMENT</div>
+        <div class="service-icon">♙</div>
+
+        <h2 class="service-title">
+          Provider Credentialing
+        </h2>
+
+        <p class="service-tagline">
+          Support provider enrollment and insurance network participation.
+        </p>
+
+        <p class="service-intro">
+          Provider credentialing involves administrative steps
+          required for providers to apply for participation in
+          insurance networks and maintain enrollment information.
+          We help practices coordinate and track these workflows.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Coordinate collection of provider information.</li>
+          <li>Organize required credentialing documents.</li>
+          <li>Assist with insurance enrollment applications.</li>
+          <li>Support re-credentialing workflows.</li>
+          <li>Track application submissions.</li>
+          <li>Follow up with insurance networks.</li>
+          <li>Coordinate responses to additional information requests.</li>
+          <li>Monitor pending application requirements.</li>
+          <li>Maintain organized credentialing records.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            More organized credentialing administration, improved
+            application tracking and better visibility into pending
+            enrollment requirements.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 07 PATIENT CALLING -->
+
+  <section class="service-detail" id="calling">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">07 / PATIENT COMMUNICATION</div>
+        <div class="service-icon">☎</div>
+
+        <h2 class="service-title">
+          Patient Calling Services
+        </h2>
+
+        <p class="service-tagline">
+          Improve patient communication and appointment coordination.
+        </p>
+
+        <p class="service-intro">
+          Consistent patient outreach helps practices confirm visits,
+          reconnect with patients and manage scheduling opportunities.
+          We provide calling support using practice-approved lists,
+          instructions and scheduling workflows.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Make outbound calls using approved patient lists.</li>
+          <li>Confirm upcoming patient appointments.</li>
+          <li>Contact patients who need to reschedule.</li>
+          <li>Follow up on pending appointment requests.</li>
+          <li>Help fill available appointment slots.</li>
+          <li>Coordinate scheduling according to practice availability.</li>
+          <li>Record call outcomes and patient responses.</li>
+          <li>Follow practice-approved communication scripts.</li>
+          <li>Escalate patient questions to the appropriate team member.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            Additional patient communication support, better appointment
+            coordination and reduced administrative calling workload
+            for in-house staff.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 08 FEE SCHEDULE -->
+
+  <section class="service-detail" id="fees">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">08 / FEE SCHEDULE MANAGEMENT</div>
+        <div class="service-icon">▦</div>
+
+        <h2 class="service-title">
+          Fee Schedule Maintenance
+        </h2>
+
+        <p class="service-tagline">
+          Keep payer fee information organized and up to date.
+        </p>
+
+        <p class="service-intro">
+          Fee schedules provide important reference information
+          for understanding contracted reimbursement rates.
+          We help practices organize, review and maintain payer
+          fee information in accordance with their instructions.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Collect available payer fee schedule information.</li>
+          <li>Organize schedules by insurance carrier and plan.</li>
+          <li>Review existing fee schedule records.</li>
+          <li>Support authorized fee information updates.</li>
+          <li>Compare available rates with existing records.</li>
+          <li>Identify missing or outdated fee entries.</li>
+          <li>Flag inconsistencies for practice review.</li>
+          <li>Maintain organized fee schedule documentation.</li>
+          <li>Support periodic review based on practice requirements.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            Better-organized payer information, improved visibility
+            into fee discrepancies and more consistent administrative
+            maintenance.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 09 RECARE -->
+
+  <section class="service-detail" id="recare">
+    <div class="container service-layout">
+
+      <div>
+        <div class="service-number">09 / PATIENT REACTIVATION</div>
+        <div class="service-icon">↻</div>
+
+        <h2 class="service-title">
+          Recare & Patient Reactivation
+        </h2>
+
+        <p class="service-tagline">
+          Reconnect with overdue patients and support a healthier appointment schedule.
+        </p>
+
+        <p class="service-intro">
+          Patients who are overdue for preventive care or have not
+          returned to the practice may represent missed scheduling
+          opportunities. We help practices reconnect with these
+          patients through organized outreach and appointment
+          scheduling support.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <h3>How We Help Your Practice</h3>
+
+        <ul class="task-list">
+          <li>Review practice-approved patient lists.</li>
+          <li>Identify patients overdue for recare appointments.</li>
+          <li>Organize inactive patient outreach lists.</li>
+          <li>Prioritize outreach using practice-defined criteria.</li>
+          <li>Contact patients through approved calling workflows.</li>
+          <li>Remind patients about pending cleanings and examinations.</li>
+          <li>Follow up with patients who have not responded.</li>
+          <li>Help patients identify suitable appointment opportunities.</li>
+          <li>Schedule appointments according to practice availability.</li>
+          <li>Record outreach attempts and scheduling outcomes.</li>
+          <li>Provide activity updates to the practice team.</li>
+        </ul>
+
+        <div class="benefit">
+          <strong>How This Benefits Your Practice</strong>
+          <p>
+            More consistent patient recall activity, additional appointment
+            scheduling support and improved engagement with overdue
+            and inactive patients.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR PROCESS -->
+
+  <section class="process">
+    <div class="container">
+
+      <div class="process-heading">
+        <div class="section-label">Our Approach</div>
+
+        <h2 class="section-heading">
+          A straightforward approach to partnership.
+        </h2>
+
+        <p class="section-description">
+          We begin by understanding your practice, aligning with
+          your workflows and providing support based on your
+          service requirements.
+        </p>
+      </div>
+
+      <div class="process-grid">
+
+        <article class="process-card">
+          <div class="process-number">01 / UNDERSTAND</div>
+          <h3>Learn Your Workflow</h3>
+          <p>
+            Understand your practice requirements, existing processes
+            and the areas where additional operational support is needed.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <div class="process-number">02 / ALIGN</div>
+          <h3>Establish the Process</h3>
+          <p>
+            Coordinate responsibilities, communication expectations,
+            system access and workflow requirements with your team.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <div class="process-number">03 / SUPPORT</div>
+          <h3>Deliver Consistent Support</h3>
+          <p>
+            Work through agreed service workflows with attention
+            to accuracy, follow-up and accountability.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+
+  <section class="cta">
+    <div class="container">
+
+      <div class="eyebrow">Let's Work Together</div>
+
+      <h2>
+        Ready to strengthen your dental revenue cycle?
+      </h2>
+
+      <p>
+        Tell us about your practice and the services you need.
+        Let's discuss how The ClaimBridge can support your
+        administrative and revenue cycle workflows.
+      </p>
+
+      <a class="cta-button" href="mailto:hello@theclaimbridge.us?subject=Dental%20RCM%20Service%20Inquiry">
+        Discuss Your Requirements
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div>
+        <a href="index.html">
+          <img class="footer-logo" src="TCB%20FOOTER%20LOGO.png" alt="The ClaimBridge">
+        </a>
+
+        <p class="footer-about">
+          Specialized dental revenue cycle management support
+          focused on accuracy, consistency and partnership.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Our Services</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-links">
+          <a href="mailto:hello@theclaimbridge.us">hello@theclaimbridge.us</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The ClaimBridge. All rights reserved.</span>
+      <span>Dental Revenue Cycle Management Support</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
