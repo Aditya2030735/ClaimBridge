@@ -621,11 +621,126 @@
         flex-direction: column;
       }
     }
+   
+/* =====================================
+   THE CLAIMBRIDGE - CURSOR & ANIMATIONS
+===================================== */
+
+/* CUSTOM CURSOR */
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #E20074;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E20074;
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 99998;
+  box-sizing: border-box;
+  will-change: transform, width, height;
+  transition: width 0.25s, height 0.25s, border-radius 0.25s;
+}
+
+/* SCROLL PROGRESS */
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #E20074, #870058);
+  z-index: 100000;
+}
+
+/* FADE UP */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fade-up-d1 { transition-delay: 0.1s; }
+.fade-up-d2 { transition-delay: 0.2s; }
+.fade-up-d3 { transition-delay: 0.3s; }
+
+/* SLIDE ANIMATIONS */
+
+.slide-left,
+.slide-right {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.slide-left { transform: translateX(-72px); }
+.slide-right { transform: translateX(72px); }
+
+.slide-left.visible,
+.slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .slide-left,
+  .slide-right {
+    transform: translateY(32px);
+  }
+
+  .slide-left.visible,
+  .slide-right.visible {
+    transform: translateY(0);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .slide-left,
+  .slide-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+} 
   </style>
 </head>
 
 <body>
-
+<div id="scroll-progress"></div>
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="The ClaimBridge home">
@@ -929,8 +1044,171 @@
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+  
+<script>
+/* =====================================
+   THE CLAIMBRIDGE - CURSOR & SCROLL JS
+===================================== */
 
+/* SCROLL PROGRESS */
+
+const scrollProgress = document.getElementById("scroll-progress");
+
+function updateScrollProgress() {
+  if (!scrollProgress) return;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+
+  const progress = scrollHeight > 0
+    ? (window.scrollY / scrollHeight) * 100
+    : 0;
+
+  scrollProgress.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateScrollProgress);
+updateScrollProgress();
+
+/* AUTOMATIC SCROLL REVEALS */
+
+const revealElements = document.querySelectorAll(
+  "main section .container > *, " +
+  "main section article"
+);
+
+revealElements.forEach((element, index) => {
+  element.classList.add("fade-up");
+
+  if (index % 4 === 1) {
+    element.classList.add("fade-up-d1");
+  } else if (index % 4 === 2) {
+    element.classList.add("fade-up-d2");
+  } else if (index % 4 === 3) {
+    element.classList.add("fade-up-d3");
+  }
+});
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      } else {
+        entry.target.classList.remove("visible");
+      }
+    });
+  },
+  {
+    threshold: 0.12
+  }
+);
+
+document
+  .querySelectorAll(".fade-up, .slide-left, .slide-right")
+  .forEach((element) => {
+    revealObserver.observe(element);
+  });
+
+/* MAGNETIC DUAL-LAYER CURSOR */
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+  const cursorDot = document.createElement("div");
+  cursorDot.className = "cursor-dot";
+  document.body.appendChild(cursorDot);
+
+  const cursorRing = document.createElement("div");
+  cursorRing.className = "cursor-ring";
+  document.body.appendChild(cursorRing);
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  let hoveredElement = null;
+
+  const resetRing = () => {
+    hoveredElement = null;
+    cursorRing.style.width = "40px";
+    cursorRing.style.height = "40px";
+    cursorRing.style.borderRadius = "50%";
+    cursorDot.style.opacity = "1";
+  };
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursorDot.style.transform =
+      `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+  });
+
+  document
+    .querySelectorAll("a, button, .purpose-card, .value-card, .expertise-item")
+    .forEach((element) => {
+
+      element.addEventListener("mouseenter", () => {
+        hoveredElement = element;
+        cursorDot.style.opacity = "0";
+
+        const radius = getComputedStyle(element).borderRadius;
+        cursorRing.style.borderRadius = radius;
+      });
+
+      element.addEventListener("mouseleave", resetRing);
+    });
+
+  document.body.addEventListener("mouseleave", resetRing);
+
+  const lerp = (a, b, n) => (1 - n) * a + n * b;
+
+  function renderCursor() {
+
+    let targetX = mouseX;
+    let targetY = mouseY;
+    let targetW = 40;
+    let targetH = 40;
+    let speed = 0.12;
+
+    if (hoveredElement) {
+      const rect = hoveredElement.getBoundingClientRect();
+
+      targetX = rect.left + rect.width / 2;
+      targetY = rect.top + rect.height / 2;
+      targetW = rect.width + 12;
+      targetH = rect.height + 12;
+      speed = 0.25;
+    } else {
+      cursorRing.style.borderRadius = "50%";
+    }
+
+    ringX = lerp(ringX, targetX, speed);
+    ringY = lerp(ringY, targetY, speed);
+
+    const currentW = parseFloat(cursorRing.style.width) || 40;
+    const currentH = parseFloat(cursorRing.style.height) || 40;
+
+    cursorRing.style.width =
+      lerp(currentW, targetW, speed) + "px";
+
+    cursorRing.style.height =
+      lerp(currentH, targetH, speed) + "px";
+
+    cursorRing.style.transform =
+      `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+
+    requestAnimationFrame(renderCursor);
+  }
+
+  requestAnimationFrame(renderCursor);
+}
+
+/* END CLAIMBRIDGE ANIMATIONS */
+</script>
 </body>
 </html>
