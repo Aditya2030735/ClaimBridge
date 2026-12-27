@@ -1441,13 +1441,14 @@ revealElements.forEach((element, index) => {
   }
 });
 
+
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-
-        revealObserver.unobserve(entry.target);
+      } else {
+        entry.target.classList.remove("visible");
       }
     });
   },
@@ -1463,7 +1464,7 @@ document
   .forEach((element) => {
     revealObserver.observe(element);
   });
-
+  });
 /* MAGNETIC DUAL-LAYER CURSOR */
 
 if (window.matchMedia("(pointer: fine)").matches) {
