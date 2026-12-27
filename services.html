@@ -39,6 +39,42 @@
     }
 
     body {
+      body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    background: white;
+}
+
+/* CUSTOM CURSOR CSS START */
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: #E20074;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #E20074;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+/* CUSTOM CURSOR CSS END */
+
+h1, h2, h3, h4 {
       font-family: 'DM Sans', sans-serif;
       color: var(--ink);
       line-height: 1.7;
