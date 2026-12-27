@@ -1403,6 +1403,231 @@ h1, h2, h3, h4 {
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+  
+/* =====================================
+   THE CLAIMBRIDGE - CURSOR & SCROLL JS
+===================================== */
 
+/* SCROLL PROGRESS */
+
+const scrollProgress = document.getElementById("scroll-progress");
+
+window.addEventListener("scroll", () => {
+  if (!scrollProgress) return;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+
+  if (scrollHeight > 0) {
+    const progress =
+      (window.scrollY / scrollHeight) * 100;
+
+    scrollProgress.style.width = progress + "%";
+  }
+});
+
+/* AUTOMATIC SCROLL REVEALS */
+
+const revealElements = document.querySelectorAll(
+  "main section .container > *, " +
+  "main section article, " +
+  ".service-card, .service-item, .about-card"
+);
+
+revealElements.forEach((element, index) => {
+  if (
+    !element.classList.contains("fade-up") &&
+    !element.classList.contains("slide-left") &&
+    !element.classList.contains("slide-right")
+  ) {
+    element.classList.add("fade-up");
+  }
+
+  if (index % 4 === 1) {
+    element.classList.add("fade-up-d1");
+  } else if (index % 4 === 2) {
+    element.classList.add("fade-up-d2");
+  } else if (index % 4 === 3) {
+    element.classList.add("fade-up-d3");
+  }
+});
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.12
+  }
+);
+
+document
+  .querySelectorAll(
+    ".fade-up, .slide-left, .slide-right"
+  )
+  .forEach((element) => {
+    revealObserver.observe(element);
+  });
+
+/* MAGNETIC DUAL-LAYER CURSOR */
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+  const cursorDot = document.createElement("div");
+  cursorDot.className = "cursor-dot";
+  document.body.appendChild(cursorDot);
+
+  const cursorRing = document.createElement("div");
+  cursorRing.className = "cursor-ring";
+  document.body.appendChild(cursorRing);
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  let ringW = 40;
+  let ringH = 40;
+
+  let isMagnetic = false;
+  let hoveredEl = null;
+  let magneticRadius = "50%";
+  let enterRaf = null;
+
+  const resetRing = () => {
+    if (enterRaf) {
+      cancelAnimationFrame(enterRaf);
+    }
+
+    isMagnetic = false;
+    hoveredEl = null;
+
+    ringW = 40;
+    ringH = 40;
+
+    cursorDot.style.opacity = "1";
+
+    cursorRing.style.width = "40px";
+    cursorRing.style.height = "40px";
+    cursorRing.style.borderRadius = "50%";
+    cursorRing.style.opacity = "0.5";
+    cursorRing.style.borderColor = "#E20074";
+    cursorRing.style.borderWidth = "1px";
+  };
+
+  window.addEventListener("mousemove", (e) => {
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursorDot.style.transform =
+      `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+    if (
+      isMagnetic &&
+      hoveredEl &&
+      !hoveredEl.contains(e.target)
+    ) {
+      resetRing();
+    }
+  });
+
+  document
+    .querySelectorAll("a, button, .service-card, .service-item")
+    .forEach((element) => {
+
+      element.addEventListener("mouseenter", () => {
+
+        resetRing();
+
+        enterRaf = requestAnimationFrame(() => {
+
+          hoveredEl = element;
+          isMagnetic = true;
+
+          cursorDot.style.opacity = "0";
+
+          magneticRadius =
+            window.getComputedStyle(element).borderRadius;
+
+        });
+
+      });
+
+      element.addEventListener("mouseleave", resetRing);
+
+    });
+
+  document.body.addEventListener("mouseleave", resetRing);
+
+  const lerp = (a, b, n) =>
+    (1 - n) * a + n * b;
+
+  const renderCursor = () => {
+
+    let targetX;
+    let targetY;
+    let targetW;
+    let targetH;
+    let speed;
+    let targetRadius;
+
+    if (isMagnetic && hoveredEl) {
+
+      const rect = hoveredEl.getBoundingClientRect();
+
+      targetX = rect.left + rect.width / 2;
+      targetY = rect.top + rect.height / 2;
+
+      targetW = rect.width + 12;
+      targetH = rect.height + 12;
+
+      targetRadius = magneticRadius;
+      speed = 0.25;
+
+    } else {
+
+      targetX = mouseX;
+      targetY = mouseY;
+
+      targetW = 40;
+      targetH = 40;
+
+      targetRadius = "50%";
+      speed = 0.12;
+
+    }
+
+    ringX = lerp(ringX, targetX, speed);
+    ringY = lerp(ringY, targetY, speed);
+
+    ringW = lerp(ringW, targetW, speed);
+    ringH = lerp(ringH, targetH, speed);
+
+    cursorRing.style.borderRadius = targetRadius;
+
+    cursorRing.style.width = `${ringW}px`;
+    cursorRing.style.height = `${ringH}px`;
+
+    cursorRing.style.transform =
+      `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+
+    requestAnimationFrame(renderCursor);
+
+  };
+
+  requestAnimationFrame(renderCursor);
+
+}
+
+/* END CLAIMBRIDGE ANIMATIONS */
 </body>
 </html>
