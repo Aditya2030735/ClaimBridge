@@ -537,6 +537,146 @@
         flex-direction: column;
       }
     }
+    
+/* =====================================
+   THE CLAIMBRIDGE - ANIMATIONS
+   Matching homepage animation style
+===================================== */
+
+/* CUSTOM DUAL-LAYER CURSOR */
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: block !important;
+  }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #E20074;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: opacity 0.2s;
+  will-change: transform;
+  display: none;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E20074;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 99998;
+  box-sizing: border-box;
+  will-change: transform, width, height, border-radius;
+  transition: border-radius 0.2s;
+  display: none;
+}
+
+/* SCROLL PROGRESS BAR */
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #E20074, #870058);
+  z-index: 100000;
+}
+
+/* FADE UP ANIMATION */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fade-up-d1 {
+  transition-delay: 0.1s;
+}
+
+.fade-up-d2 {
+  transition-delay: 0.2s;
+}
+
+.fade-up-d3 {
+  transition-delay: 0.3s;
+}
+
+.fade-up-d4 {
+  transition-delay: 0.4s;
+}
+
+/* SLIDE ANIMATIONS */
+
+.slide-left,
+.slide-right {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-left {
+  transform: translateX(-72px);
+}
+
+.slide-right {
+  transform: translateX(72px);
+}
+
+.slide-left.visible,
+.slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .slide-left,
+  .slide-right {
+    transform: translateY(32px);
+  }
+
+  .slide-left.visible,
+  .slide-right.visible {
+    transform: translateY(0);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .slide-left,
+  .slide-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
   </style>
 </head>
 
